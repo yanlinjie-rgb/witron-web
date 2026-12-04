@@ -146,6 +146,108 @@
 
   function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
 
+  /* ---------------- 后端接口（可选，配置后自动启用） ---------------- */
+  var API_BASE = localStorage.getItem('witron-api-base') || '';
+
+  function apiGet(path) {
+    if (!API_BASE) return Promise.resolve(null);
+    return fetch(API_BASE + path)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  function apiPost(path, body) {
+    if (!API_BASE) return Promise.resolve(null);
+    return fetch(API_BASE + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  /* 询价：有后端走后端，没有就存在本机供后台本地模式查看 */
+  function submitInquiry(d) {
+    if (API_BASE) return apiPost('/api/inquiry', d);
+    try {
+      var list = JSON.parse(localStorage.getItem('witron_inquiries') || '[]');
+      list.unshift({
+        id: Date.now().toString(36), ts: Date.now(), status: 'new',
+        name: d.name, company: d.company, email: d.email, phone: d.phone,
+        pn: d.pn, message: d.message, page: d.page
+      });
+      localStorage.setItem('witron_inquiries', JSON.stringify(list.slice(0, 500)));
+    } catch (e) {}
+    return Promise.resolve({ ok: true, local: true });
+  }
+
+  /* 埋点：有后端上报，没有就记在本机 */
+  function trackPage() {
+    var page = location.pathname + location.search;
+    var ref = document.referrer
+      ? document.referrer.replace(/^https?:\/\//, '').split('/')[0]
+      : 'direct';
+    var ua = /Mobile|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop';
+    if (API_BASE) {
+      apiPost('/api/hit', { page: page, ref: ref, ua: ua, stay: 0 });
+      return;
+    }
+    try {
+      var hits = JSON.parse(localStorage.getItem('witron_hits') || '[]');
+      hits.unshift({
+        id: Date.now().toString(36), ts: Date.now(),
+        ip: '127.0.0.1', country: 'LOCAL', page: page, ref: ref, ua: ua, stay: 0
+      });
+      localStorage.setItem('witron_hits', JSON.stringify(hits.slice(0, 500)));
+    } catch (e) {}
+  }
+
+  /* ---------------- 装修内容应用到首页 ---------------- */
+  function applyCms(c) {
+    if (!c) return;
+    function spanOf(host, l) {
+      var kids = host.children;
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i].classList && kids[i].classList.contains(l)) return kids[i];
+      }
+      return host.querySelector('.' + l);
+    }
+    function block(name, obj, isTitle) {
+      if (!obj) return;
+      var host = document.querySelector('[data-cms="' + name + '"]');
+      if (!host) return;
+      ['ko', 'en', 'zh'].forEach(function (l) {
+        var v = obj[l];
+        if (!v) return;
+        var span = spanOf(host, l);
+        if (!span) return;
+        if (isTitle) {
+          var parts = v.split('|');
+          span.innerHTML = esc(parts[0]) +
+            (parts[1] ? '<br><span class="g">' + esc(parts[1]) + '</span>' : '');
+        } else {
+          span.textContent = v;
+        }
+      });
+    }
+    block('hero.tag', c.hero && c.hero.tag);
+    block('hero.title', c.hero && c.hero.title, true);
+    block('hero.lead', c.hero && c.hero.lead);
+    block('cta.title', c.cta && c.cta.title);
+    block('cta.desc', c.cta && c.cta.desc);
+
+    (c.stats || []).forEach(function (st, i) {
+      var host = document.querySelector('[data-cms="stat.' + i + '"]');
+      if (!host) return;
+      var b = host.querySelector('b');
+      if (b && st.v) b.textContent = st.v;
+      ['ko', 'en', 'zh'].forEach(function (l) {
+        if (!st.label || !st.label[l]) return;
+        var sp = host.querySelector('.' + l);
+        if (sp) sp.textContent = st.label[l];
+      });
+    });
+  }
+
   /* ---------------- 工具 ---------------- */
   function t(ko, en) {
     if (lang === 'ko') return ko;
@@ -818,8 +920,27 @@
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        alert(t('문의가 접수되었습니다. 영업일 기준 2일 이내에 회신드립니다.', 'Thank you — we will respond within two business days.'));
-        form.reset();
+        var f = form.querySelectorAll('input, textarea');
+        var d = {
+          name: (f[0] && f[0].value || '').trim(),
+          company: (f[1] && f[1].value || '').trim(),
+          email: (f[2] && f[2].value || '').trim(),
+          phone: (f[3] && f[3].value || '').trim(),
+          pn: (f[4] && f[4].value || '').trim(),
+          message: (f[5] && f[5].value || '').trim(),
+          page: location.pathname + location.search
+        };
+        if (!d.name || !d.email) {
+          alert(t('이름과 이메일을 입력해 주세요.', 'Please fill in your name and email.'));
+          return;
+        }
+        var btn = form.querySelector('button[type=submit]');
+        if (btn) { btn.disabled = true; btn.style.opacity = '.6'; }
+        submitInquiry(d).then(function () {
+          if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+          alert(t('문의가 접수되었습니다. 영업일 기준 2일 이내에 회신드립니다.', 'Thank you — we will respond within two business days.'));
+          form.reset();
+        });
       });
     }
   }
@@ -878,6 +999,18 @@
     }
 
     injectZh();
+
+    /* 埋点 + 装修内容（未配置后端时使用本机数据） */
+    trackPage();
+    apiGet('/api/content').then(function (r) {
+      if (r && r.content) applyCms(r.content);
+      else {
+        try {
+          var local = JSON.parse(localStorage.getItem('witron_content') || 'null');
+          if (local) applyCms(local);
+        } catch (e) {}
+      }
+    });
   }
 
   /* 为页面里写死的 <span class="ko"> 补一份中文，交由 CSS 控制显示 */

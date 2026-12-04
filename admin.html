@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WITRON 后台管理</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+
+<!-- ============ 登录 ============ -->
+<div class="login" id="login">
+  <form class="login-card" id="loginForm">
+    <div class="brand"><span class="w">W</span><span class="rest">ITRO</span><span class="n">N</span></div>
+    <p class="brand-sub">관리자 콘솔 · Admin Console</p>
+    <label>密码</label>
+    <input type="password" id="pwd" placeholder="默认 witron2026" autocomplete="current-password">
+    <button class="btn-primary" type="submit">登录 <span>→</span></button>
+    <p class="login-tip" id="loginTip">首次使用请输入默认密码，登录后可在「设置」修改。</p>
+  </form>
+</div>
+
+<!-- ============ 后台主体 ============ -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="side-brand"><span class="w">W</span><span class="rest">ITRO</span><span class="n">N</span></div>
+    <nav class="side-nav">
+      <a href="#/dashboard" data-nav="dashboard"><i>◧</i>概览</a>
+      <a href="#/products" data-nav="products"><i>▤</i>产品管理</a>
+      <a href="#/content" data-nav="content"><i>✦</i>页面装修</a>
+      <a href="#/inquiries" data-nav="inquiries"><i>✉</i>询价消息<span class="dot" id="navUnread" hidden></span></a>
+      <a href="#/analytics" data-nav="analytics"><i>◔</i>流量分析</a>
+      <a href="#/settings" data-nav="settings"><i>⚙</i>设置</a>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html" target="_blank" class="side-link">↗ 查看前台</a>
+      <button class="side-link" id="logout">退出登录</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">概览</h1>
+        <p id="pageSub">运营数据一览</p>
+      </div>
+      <div class="top-actions">
+        <span class="mode-chip" id="modeChip">本地演示模式</span>
+        <button class="btn-ghost-sm" id="refreshBtn">刷新</button>
+      </div>
+    </header>
+    <section id="view" class="view"></section>
+  </main>
+</div>
+
+<!-- ============ 通用弹窗 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

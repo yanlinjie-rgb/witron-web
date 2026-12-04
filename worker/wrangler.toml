@@ -1,0 +1,16 @@
+name = "witron-api"
+main = "index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# 部署后把 workers.dev 地址填到后台「设置 → 接口地址」
+# 建议再绑一个自定义域：api.witroninc.com
+
+[[d1_databases]]
+binding = "DB"
+database_name = "witron"
+database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
+
+[vars]
+# 生产环境请改用 wrangler secret put ADMIN_KEY
+# ADMIN_KEY = "换成你自己的长随机串"
