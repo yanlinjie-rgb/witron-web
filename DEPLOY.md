@@ -135,6 +135,19 @@ git push -u origin main
 
 > 注意：纯静态部署时，客户提交的询价只会存在**客户自己的浏览器**里，你看不到。凡是需要真正收到询价，必须上 Worker。
 
+## 更新站点时注意缓存
+
+Cloudflare 代理后，静态资源默认被浏览器缓存 **4 小时**（`Cache-Control: max-age=14400`）。改完 `assets/` 里的 CSS/JS 后如果页面没变化，是缓存造成的。
+
+所有页面的资源引用都带版本参数：
+
+```html
+<link rel="stylesheet" href="assets/style.css?v=20261204b">
+<script src="assets/app.js?v=20261204b"></script>
+```
+
+**每次改动 `assets/` 下的文件，把 5 个 HTML 里的 `?v=` 值改一下**（例如 `b` → `c`），访客就会立刻拿到新版本。只改 HTML 内容则不需要。
+
 ## 验证清单
 
 部署完按顺序核对：
