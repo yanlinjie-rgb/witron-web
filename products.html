@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제품 카탈로그 · WITRON</title>
+<meta name="description" content="WITRON 반도체 제품 카탈로그 — 전력관리 IC, 디스플레이 구동 IC, 임베디드 MCU, 보안 IC, 인터페이스 IC, 센서 AFE.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="products">
+
+<div id="nav"></div>
+
+<main class="page-main">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="crumb">
+        <a href="index.html"><span class="ko">홈</span><span class="en">Home</span></a>
+        <span class="sl">/</span>
+        <span style="color:var(--txt-2)"><span class="ko">제품</span><span class="en">Products</span></span>
+      </div>
+      <h1>
+        <span class="ko">제품 카탈로그</span>
+        <span class="en">Product catalogue</span>
+      </h1>
+      <p class="sub" id="pageSub"></p>
+    </div>
+
+    <div class="line-pills" id="linePills"></div>
+
+    <div class="cat-tabs" id="catTabs"></div>
+
+    <div class="cat-body">
+      <!-- 左侧筛选 -->
+      <aside class="filters" id="filterBox"></aside>
+
+      <!-- 右侧结果 -->
+      <div>
+        <div class="res-bar">
+          <div class="res-count" id="resCount"></div>
+          <div class="sp"></div>
+          <div class="searchbox">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+            <input type="text" id="searchInput" placeholder="제품 번호 또는 키워드 검색">
+          </div>
+          <div class="viewtoggle">
+            <button class="on" data-view="grid" title="Grid">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </button>
+            <button data-view="table" title="Table">
+              <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="results"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer" class="footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

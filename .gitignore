@@ -1,0 +1,13 @@
+# 早期设计方案对比页，仅供内部讨论，不上线
+style-preview.html
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+*.zip
+
+# 本地脚本生成的临时文件
+_preview*.png
+_*.json
+_*.txt

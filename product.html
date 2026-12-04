@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제품 상세 · WITRON</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="product">
+
+<div id="nav"></div>
+
+<main class="page-main">
+  <div class="wrap">
+    <div class="crumb" id="dCrumb" style="padding-top:34px"></div>
+
+    <div class="detail-top">
+      <div class="dt-left">
+        <div id="dHead"></div>
+        <div class="key-specs" id="dKeySpecs"></div>
+        <div class="dt-actions">
+          <a class="btn btn-teal" id="dDocBtn" href="support.html#contact">
+            <span class="ko">데이터시트 요청</span><span class="en">Request datasheet</span>
+            <span class="ar">→</span>
+          </a>
+          <a class="btn btn-ghost" href="support.html#contact">
+            <span class="ko">샘플 신청</span><span class="en">Request samples</span>
+          </a>
+          <a class="btn btn-ghost" href="products.html">
+            <span class="ko">카탈로그로</span><span class="en">Back to catalogue</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="dt-figure" id="dFigure"></div>
+    </div>
+
+    <!-- 规格 -->
+    <section class="detail-sec">
+      <h2><span class="ko">기술 사양</span><span class="en">Specifications</span></h2>
+      <table class="spectable"><tbody id="dSpecTable"></tbody></table>
+    </section>
+
+    <!-- 文档 -->
+    <section class="detail-sec">
+      <h2><span class="ko">문서 및 리소스</span><span class="en">Documents &amp; resources</span></h2>
+      <div class="docs-grid" id="dDocs"></div>
+    </section>
+
+    <!-- 相关 -->
+    <section class="detail-sec">
+      <h2><span class="ko">같은 제품군의 다른 모델</span><span class="en">More in this family</span></h2>
+      <div class="prod-grid" id="dRelated" style="margin-top:26px"></div>
+    </section>
+  </div>
+</main>
+
+<div id="footer" class="footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
