@@ -5,7 +5,7 @@
 | 项目 | 值 |
 |---|---|
 | 前台 | `https://www.witroninc.com`（GitHub Pages，`yanlinjie-rgb/witron-web`） |
-| 后台 | `https://www.witroninc.com/admin.html`（默认密码 `witron2026`） |
+| 后台 | `https://www.witroninc.com/admin.html`（密码在后台「设置」里改） |
 | 接口 | `https://api.witroninc.com`（Worker `witron-api`，路由 `api.witroninc.com/*`） |
 | D1 库 | `witron` / `b74d0a94-925a-4ab7-8aff-8dbf2d3fd415` |
 | 管理密钥 | `witron_TOyLa8KdbFpv9M5HLYxLGfZCNskp1y`（改：`wrangler secret put ADMIN_KEY`） |
@@ -127,7 +127,7 @@ git push -u origin main
 
 `admin.html` 已随站点一起部署，访问 `https://www.witroninc.com/admin.html`。
 
-- 默认密码 `witron2026`，**上线后请立刻在「设置」里修改**
+- 登录密码在后台「设置」里配置，不要写进任何文档或仓库
 - 已加 `noindex,nofollow`，不会被搜索引擎收录
 - 前端密码只能挡住随手访问，不能当安全边界。真要保护，在 Cloudflare 加一条 Access 策略（免费版支持最多 50 用户），或用 `Transform Rules` 限制 `/admin.html` 的来源 IP
 

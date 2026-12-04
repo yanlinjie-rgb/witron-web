@@ -69,7 +69,14 @@
         },
         body: body ? JSON.stringify(body) : undefined
       }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
+        if (!r.ok) {
+          var msg = (r.status === 401 || r.status === 403)
+            ? '管理密钥未填写或不正确（HTTP ' + r.status + '）'
+            : 'HTTP ' + r.status;
+          var err = new Error(msg);
+          err.status = r.status;
+          throw err;
+        }
         return r.json();
       });
     },
@@ -296,8 +303,16 @@
       job = Promise.resolve();
     }
     if (job && job.catch) job.catch(function (e) {
+      var auth = (e.status === 401 || e.status === 403);
+      var hint = auth
+        ? '请到「设置」→ 管理密钥，填入 Worker 的 ADMIN_KEY 后保存，再刷新本页。'
+        : '请检查「设置」里的接口地址，或切换到本地模式。';
+      var btn = auth
+        ? '<br><br><a href="#/settings" style="display:inline-block;padding:9px 18px;border-radius:8px;' +
+          'background:#26BFA8;color:#06211D;font-weight:700;font-size:12px;text-decoration:none">去填写管理密钥</a>'
+        : '';
       view.innerHTML = '<div class="empty"><b>数据加载失败</b>' + esc(e.message) +
-        '<br><br>请检查「设置」里的接口地址，或切换到本地模式。</div>';
+        '<br><br>' + esc(hint) + btn + '</div>';
     });
   }
 

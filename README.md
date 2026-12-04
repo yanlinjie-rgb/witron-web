@@ -55,7 +55,7 @@ python scripts/build_data.py
 
 ## 后台管理
 
-访问 `/admin.html`，默认密码 `witron2026`（登录后在「设置」里修改）。
+访问 `/admin.html`，登录密码由站点负责人在后台「设置」中配置与修改。
 
 | 模块 | 作用 |
 |---|---|
