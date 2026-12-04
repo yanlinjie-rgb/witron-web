@@ -89,29 +89,42 @@
 
     /* --- 产品 --- */
     getProducts: function () {
-      if (this.cloud) return this.request('GET', '/api/products').then(function (d) { return d.products; });
-      return Promise.resolve(lsGet(KEY.products, []));
+      var self = this;
+      if (this.cloud) return this.request('GET', '/api/products').then(function (d) {
+        /* 仅当云端从未写入（null）时用内置数据自愈，不会覆盖你主动清空的结果 */
+        if (Array.isArray(d.products)) return d.products;
+        var seedData = JSON.parse(JSON.stringify(DB.PRODUCTS || []));
+        return self.saveProducts(seedData).then(function () { return seedData; });
+      });
+      return Promise.resolve(lsGet(KEY.products, JSON.parse(JSON.stringify(DB.PRODUCTS || []))));
     },
     saveProducts: function (list) {
-      if (this.cloud) return this.request('PUT', '/api/products', { products: list });
-      lsSet(KEY.products, list);
+      var safe = Array.isArray(list) ? list : [];
+      if (this.cloud) return this.request('PUT', '/api/products', { products: safe });
+      lsSet(KEY.products, safe);
       return Promise.resolve();
     },
 
     /* --- 装修内容 --- */
     getContent: function () {
-      if (this.cloud) return this.request('GET', '/api/content').then(function (d) { return d.content; });
-      return Promise.resolve(lsGet(KEY.content, null));
+      var self = this;
+      if (this.cloud) return this.request('GET', '/api/content').then(function (d) {
+        if (d.content && typeof d.content === 'object') return d.content;
+        var seedContent = defaultContent();
+        return self.saveContent(seedContent).then(function () { return seedContent; });
+      });
+      return Promise.resolve(lsGet(KEY.content, null) || defaultContent());
     },
     saveContent: function (c) {
-      if (this.cloud) return this.request('PUT', '/api/content', { content: c });
-      lsSet(KEY.content, c);
+      var safe = (c && typeof c === 'object') ? c : defaultContent();
+      if (this.cloud) return this.request('PUT', '/api/content', { content: safe });
+      lsSet(KEY.content, safe);
       return Promise.resolve();
     },
 
     /* --- 询价 --- */
     getInquiries: function () {
-      if (this.cloud) return this.request('GET', '/api/inquiries').then(function (d) { return d.inquiries; });
+      if (this.cloud) return this.request('GET', '/api/inquiries').then(function (d) { return d.inquiries || []; });
       return Promise.resolve(lsGet(KEY.inquiries, []));
     },
     updateInquiry: function (id, patch) {
@@ -129,7 +142,7 @@
 
     /* --- 流量 --- */
     getHits: function () {
-      if (this.cloud) return this.request('GET', '/api/hits').then(function (d) { return d.hits; });
+      if (this.cloud) return this.request('GET', '/api/hits').then(function (d) { return d.hits || []; });
       return Promise.resolve(lsGet(KEY.hits, []));
     }
   };
@@ -276,7 +289,7 @@
     var job;
     if (route === 'dashboard') {
       job = Promise.all([Data.getProducts(), Data.getInquiries(), Data.getHits()]).then(function (r) {
-        cache.products = r[0]; cache.inquiries = r[1]; cache.hits = r[2];
+        cache.products = r[0] || []; cache.inquiries = r[1] || []; cache.hits = r[2] || [];
         view.innerHTML = viewDashboard();
       });
     } else if (route === 'products') {
