@@ -107,6 +107,18 @@ git push -u origin main
 
 ---
 
+## 后台与接口
+
+`admin.html` 已随站点一起部署，访问 `https://www.witroninc.com/admin.html`。
+
+- 默认密码 `witron2026`，**上线后请立刻在「设置」里修改**
+- 已加 `noindex,nofollow`，不会被搜索引擎收录
+- 前端密码只能挡住随手访问，不能当安全边界。真要保护，在 Cloudflare 加一条 Access 策略（免费版支持最多 50 用户），或用 `Transform Rules` 限制 `/admin.html` 的来源 IP
+
+后台的询价与流量需要后端。按 `worker/README.md` 部署 Worker + D1 后，在后台「设置」里填接口地址与管理密钥即可切换为线上模式。不部署也能用，只是数据存在本机浏览器。
+
+> 注意：纯静态部署时，客户提交的询价只会存在**客户自己的浏览器**里，你看不到。凡是需要真正收到询价，必须上 Worker。
+
 ## 验证清单
 
 部署完按顺序核对：
