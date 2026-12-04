@@ -146,8 +146,8 @@
 
   function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
 
-  /* ---------------- 后端接口（可选，配置后自动启用） ---------------- */
-  var API_BASE = localStorage.getItem('witron-api-base') || '';
+  /* ---------------- 后端接口（失败时自动回退到本机存储） ---------------- */
+  var API_BASE = localStorage.getItem('witron-api-base') || 'https://api.witroninc.com';
 
   function apiGet(path) {
     if (!API_BASE) return Promise.resolve(null);

@@ -1,19 +1,35 @@
 # 部署手册 · www.witroninc.com
 
+## 当前线上配置（2026-12-04 实测通过）
+
+| 项目 | 值 |
+|---|---|
+| 前台 | `https://www.witroninc.com`（GitHub Pages，`yanlinjie-rgb/witron-web`） |
+| 后台 | `https://www.witroninc.com/admin.html`（默认密码 `witron2026`） |
+| 接口 | `https://api.witroninc.com`（Worker `witron-api`，路由 `api.witroninc.com/*`） |
+| D1 库 | `witron` / `b74d0a94-925a-4ab7-8aff-8dbf2d3fd415` |
+| 管理密钥 | `witron_TOyLa8KdbFpv9M5HLYxLGfZCNskp1y`（改：`wrangler secret put ADMIN_KEY`） |
+| DNS | Cloudflare zone `76816d25afe1597beb84d54b675a16fc`，NS `duke/kami.ns.cloudflare.com` |
+| 记录 | `www` CNAME→`yanlinjie-rgb.github.io`、`@` 4×A→185.199.108-111.153、`api` CNAME→`witron-api.603779789.workers.dev` |
+| 三语 | 韩 KO / 英 EN / 中 ZH，右上角切换，记忆在 localStorage |
+
+> `workers.dev` 直连在中国大陆被 SNI 阻断，所以接口走自有域名 `api.witroninc.com`。前台 `assets/app.js` 与后台 `assets/admin.js` 的默认 `API_BASE` 已写成这个地址。
+
+---
+
 ## 目标架构
 
 | 项目 | 具体在哪 |
 |---|---|
 | 域名注册 | 阿里云（万网），企业实名，`witroninc.com` |
-| DNS 托管 | Cloudflare 免费版 |
-| 网站托管 | GitHub Pages 免费静态托管，仓库 `<你的账号>/witron-web`（公开），分支 `main`，根目录 |
+| DNS 托管 | Cloudflare 免费版（2026-12-04 从阿里云迁入） |
+| 网站托管 | GitHub Pages 免费静态托管，仓库 `yanlinjie-rgb/witron-web`（公开），分支 `main`，根目录 |
 | 网站 IP | 185.199.108.153 / .109 / .110 / .111（GitHub CDN） |
-| 后台 | **本阶段不需要**。产品数据内置于 `assets/data.js`，纯静态即可运行 |
-| 数据库 | **本阶段不需要**。日后要做在线改价/加型号，再按 Cloudflare D1 + Workers 方案追加 |
-| 文件存储 | 本仓库 `assets/docs/`（数据手册 PDF）。未使用 R2 |
+| 后台 | `admin.html` 静态页 + Cloudflare Worker `witron-api` + D1 |
+| 数据库 | Cloudflare D1（表：kv / inquiries / hits） |
+| 文件存储 | 本仓库 `assets/docs/`（数据手册 PDF） |
 | 企业邮箱 | 按你的要求，本次不配置 |
-| HTTPS | GitHub Pages 自动签发 Let's Encrypt，到期自动续签 |
-| 年费 | ¥0（仅域名续费） |
+| HTTPS | GitHub Pages 自动签发 Let's Encrypt；`api` 子域用 Cloudflare 边缘证书 |
 
 > 与参考项目架构的唯一差别：本项目没有后端。`okaylight-api` 那套 Worker + D1 是为带后台管理界面的站点准备的；WITRON 站目前是纯静态，先不引入，省掉一个故障点。等需要在线维护产品时再加，接口可以完全独立。
 

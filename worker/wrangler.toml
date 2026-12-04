@@ -3,14 +3,17 @@ main = "index.js"
 compatibility_date = "2025-01-01"
 workers_dev = true
 
-# 部署后把 workers.dev 地址填到后台「设置 → 接口地址」
-# 建议再绑一个自定义域：api.witroninc.com
+# 已部署实例（2026-12-04）
+#   account_id  99322a204de4330f3139562ac596ae60
+#   workers.dev https://witron-api.603779789.workers.dev  ← 中国大陆被 SNI 阻断，需绑自定义域
+#   管理密钥     保存在 Cloudflare Secret ADMIN_KEY，勿写入本文件
 
 [[d1_databases]]
 binding = "DB"
 database_name = "witron"
-database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
+database_id = "b74d0a94-925a-4ab7-8aff-8dbf2d3fd415"
 
-[vars]
-# 生产环境请改用 wrangler secret put ADMIN_KEY
-# ADMIN_KEY = "换成你自己的长随机串"
+# 自定义域绑定 api.witroninc.com（需 zone 先接入 Cloudflare）
+# [[routes]]
+# pattern = "api.witroninc.com"
+# zone_name = "witroninc.com"

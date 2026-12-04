@@ -7,7 +7,7 @@
   'use strict';
 
   var DB = window.DB;
-  var API = localStorage.getItem('witron-api-base') || '';
+  var API = localStorage.getItem('witron-api-base') || 'https://api.witroninc.com';
   var KEY = {
     pwd: 'witron_pwd',
     products: 'witron_products',
@@ -923,8 +923,8 @@
     return '<div class="card" style="max-width:720px">' +
       '<div class="card-head"><h2>接口配置</h2><span class="hint">留空则使用本地存储</span></div>' +
       '<div class="f" style="margin-bottom:14px"><label>Cloudflare Worker 地址</label>' +
-      '<input id="sApi" value="' + esc(localStorage.getItem('witron-api-base') || '') + '" placeholder="https://witron-api.你的账号.workers.dev">' +
-      '<p class="tip">填入后，产品、装修、询价、流量都会走线上接口。需要先按 worker/README.md 部署后端。</p></div>' +
+      '<input id="sApi" value="' + esc(localStorage.getItem('witron-api-base') || 'https://api.witroninc.com') + '" placeholder="https://api.witroninc.com">' +
+      '<p class="tip">已预置 <b>https://api.witroninc.com</b>。留空则回到本地存储模式。</p></div>' +
       '<div class="f" style="margin-bottom:14px"><label>管理密钥</label>' +
       '<input id="sKey" value="' + esc(localStorage.getItem('witron-admin-key') || '') + '" placeholder="Worker 里设置的 ADMIN_KEY">' +
       '<p class="tip">写入询价、流量等管理接口时校验，不对就返回 401。</p></div>' +
