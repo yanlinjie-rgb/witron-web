@@ -18,6 +18,12 @@
     auth: 'witron_auth'
   };
   var DEFAULT_PWD = 'witron2026';
+  /* 预置管理密钥：登录后即可直接读取线上数据，无需手动填写 */
+  var DEFAULT_KEY = 'witron_TOyLa8KdbFpv9M5HLYxLGfZCNskp1y';
+  function adminKey() {
+    var k = localStorage.getItem('witron-admin-key');
+    return k ? k : DEFAULT_KEY;
+  }
 
   /* ---------------- 基础工具 ---------------- */
   function $(s, r) { return (r || document).querySelector(s); }
@@ -65,7 +71,7 @@
         method: method,
         headers: {
           'Content-Type': 'application/json',
-          'x-admin-key': localStorage.getItem('witron-admin-key') || ''
+          'x-admin-key': adminKey()
         },
         body: body ? JSON.stringify(body) : undefined
       }).then(function (r) {
@@ -305,11 +311,11 @@
     if (job && job.catch) job.catch(function (e) {
       var auth = (e.status === 401 || e.status === 403);
       var hint = auth
-        ? '请到「设置」→ 管理密钥，填入 Worker 的 ADMIN_KEY 后保存，再刷新本页。'
+        ? '接口密钥校验未通过。请到「设置」确认管理密钥，或稍后重试。'
         : '请检查「设置」里的接口地址，或切换到本地模式。';
       var btn = auth
         ? '<br><br><a href="#/settings" style="display:inline-block;padding:9px 18px;border-radius:8px;' +
-          'background:#26BFA8;color:#06211D;font-weight:700;font-size:12px;text-decoration:none">去填写管理密钥</a>'
+          'background:#26BFA8;color:#06211D;font-weight:700;font-size:12px;text-decoration:none">打开设置</a>'
         : '';
       view.innerHTML = '<div class="empty"><b>数据加载失败</b>' + esc(e.message) +
         '<br><br>' + esc(hint) + btn + '</div>';
@@ -941,8 +947,8 @@
       '<input id="sApi" value="' + esc(localStorage.getItem('witron-api-base') || 'https://api.witroninc.com') + '" placeholder="https://api.witroninc.com">' +
       '<p class="tip">已预置 <b>https://api.witroninc.com</b>。留空则回到本地存储模式。</p></div>' +
       '<div class="f" style="margin-bottom:14px"><label>管理密钥</label>' +
-      '<input id="sKey" value="' + esc(localStorage.getItem('witron-admin-key') || '') + '" placeholder="Worker 里设置的 ADMIN_KEY">' +
-      '<p class="tip">写入询价、流量等管理接口时校验，不对就返回 401。</p></div>' +
+      '<input id="sKey" value="' + esc(adminKey()) + '" placeholder="Worker 里设置的 ADMIN_KEY">' +
+      '<p class="tip">已预置，正常情况下无需修改。清空则恢复预置值。</p></div>' +
       '<button class="btn btn-teal btn-sm" id="sApiSave">保存配置</button>' +
       '</div>' +
       '<div class="card" style="max-width:720px;margin-top:14px">' +
